@@ -48,7 +48,10 @@ nav .lang{border-inline-start:1px solid #5a62a5;padding-inline-start:22px}
 .banner .fa{margin:10px 0 0;font:800 24px/1.5 Vazirmatn,Tahoma,sans-serif}
 .banner p{margin:18px 0 24px;font-size:21px;line-height:1.42}
 .banner p:lang(fa){font-size:18px;line-height:1.85}
-.banner .big{display:block}
+.both{display:flex;flex-wrap:wrap;gap:12px}
+.banner .both{display:grid}
+/* a Mac visitor finds his own button first */
+.on-mac .both .mac{order:-1}
 .banner small{display:block;margin-top:12px;font-size:17px;text-align:center}
 .banner small:lang(fa){font-size:15px}
 .pause{position:absolute;bottom:18px;inset-inline-end:18px;min-height:44px;padding:0 18px;border:0;background:var(--navy);color:#fff;font:700 16px var(--text);cursor:pointer}
@@ -103,7 +106,8 @@ kbd{display:inline-block;min-width:38px;padding:3px 10px;border-radius:6px;backg
 .get ol li{counter-increment:n;position:relative;padding-inline-start:58px}
 .get ol li::before{content:counter(n);position:absolute;inset-inline-start:0;top:2px;width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:var(--gold);font:700 21px/1 var(--head)}
 [dir=rtl] .get ol li::before{content:counter(n,persian)}
-.get strong{display:block;font-size:21px}.get strong:lang(fa){font-size:18px}
+.get ol strong{display:block;font-size:21px}.get ol strong:lang(fa){font-size:18px}
+.get ol p{margin-top:8px}
 .sum{grid-column:1/-1;border-top:2px solid var(--navy);padding-top:18px;font-size:17px}.sum:lang(fa){font-size:15px}
 .sum code{display:block;margin-top:4px;font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere;direction:ltr;text-align:start}
 [dir=rtl] .sum code{text-align:end}

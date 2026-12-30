@@ -32,7 +32,8 @@
     <div class="banner">
       <h1 lang="en">Warlords <span>of Alborz</span></h1>{fa_name}
       <p>{lead}</p>
-      <a class="big" href="{file}">{get}</a>
+      <div class="both"><a class="big" href="{file}">{get}</a>
+      <a class="big mac" href="{mac}">{get_mac}</a></div>
       <small>{free}</small>
     </div>
   </div>
@@ -114,20 +115,22 @@
 <section class="get" id="download">
   <div class="left">
     <h2>{get_h}</h2>
-    <a class="big" href="{file}">{get}</a>
+    <div class="both"><a class="big" href="{file}">{get}</a>
+    <a class="big mac" href="{mac}">{get_mac}</a></div>
     <ul>
-      <li>{f_version} <bdi data-r="version">0.4</bdi>{comma} <bdi id="date">2026-12-26</bdi></li>
-      <li>{f_size}</li>
-      <li>{f_needs}</li>
+      <li>{f_version} <bdi data-r="version">0.4.2</bdi>{comma} <bdi id="date">2026-12-30</bdi></li>
+      <li>{f_win}</li>
+      <li>{f_mac}</li>
+      <li>{f_none}</li>
       <li>{f_lang}</li>
     </ul>
   </div>
   <ol>
     <li><strong>{st1_h}</strong>{st1_p}</li>
-    <li><strong>{st2_h}</strong>{st2_p}</li>
+    <li><strong>{st2_h}</strong>{st2_p}<p>{st2_win}</p><p>{st2_mac}</p></li>
     <li><strong>{st3_h}</strong>{st3_p}</li>
   </ol>
-  <p class="sum">{sum}<code data-r="sha256"></code></p>
+  <p class="sum">{sum}<code data-r="sha256"></code>{sum_mac}<code data-r="mac_sha256"></code></p>
 </section>
 
 <section class="tell" id="feedback">

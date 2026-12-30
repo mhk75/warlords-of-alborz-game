@@ -2,9 +2,13 @@
 {
   const $ = id => document.getElementById(id), R = window.RELEASE || {}, fa = document.documentElement.lang === "fa";
 
+  // ---- a Mac, but not an iPad, which calls itself one ----
+  if (/Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1)) document.documentElement.classList.add("on-mac");
+
   // ---- which version this is ----
   document.querySelectorAll("[data-r]").forEach(e => { if (R[e.dataset.r]) e.textContent = R[e.dataset.r]; });
-  if (R.megabytes) document.querySelectorAll(".mb").forEach(e => { e.textContent = R.megabytes.toLocaleString(fa ? "fa-IR" : "en"); });
+  for (const [name, size] of [[".mb", R.megabytes], [".macmb", R.mac_megabytes]])
+    if (size) document.querySelectorAll(name).forEach(e => { e.textContent = size.toLocaleString(fa ? "fa-IR" : "en"); });
   if (R.date) {
     const [y, m, d] = R.date.split("-").map(Number);
     $("date").textContent = new Date(y, m - 1, d).toLocaleDateString(fa ? "fa-IR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });

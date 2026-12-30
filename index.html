@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Warlords of Alborz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows.">
+<meta name="description" content="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows and Mac.">
 <meta property="og:title" content="Warlords of Alborz">
-<meta property="og:description" content="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows.">
+<meta property="og:description" content="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows and Mac.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mhk75.github.io/warlords-of-alborz-game/img/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,8 +32,9 @@
     <div class="banner">
       <h1 lang="en">Warlords <span>of Alborz</span></h1>
       <p>Raise a small army, lead it across the map, and fight every battle yourself.</p>
-      <a class="big" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Setup.exe">Download for Windows</a>
-      <small>Free test version, <span class=mb>35</span> MB</small>
+      <div class="both"><a class="big" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Setup.exe">Download for Windows</a>
+      <a class="big mac" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Mac.zip">Download for Mac</a></div>
+      <small>Free test version</small>
     </div>
   </div>
   <button class="pause" id="pause" type="button" data-play="Play film" data-pause="Pause film">Pause film</button>
@@ -114,27 +115,29 @@
 <section class="get" id="download">
   <div class="left">
     <h2>Download and play</h2>
-    <a class="big" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Setup.exe">Download for Windows</a>
+    <div class="both"><a class="big" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Setup.exe">Download for Windows</a>
+    <a class="big mac" href="https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Mac.zip">Download for Mac</a></div>
     <ul>
-      <li>Version <bdi data-r="version">0.4</bdi>, <bdi id="date">2026-12-26</bdi></li>
-      <li><span class=mb>35</span> MB to download, about 140 MB on disk</li>
-      <li>Windows 10 or 11, 64-bit. Nothing else to install.</li>
+      <li>Version <bdi data-r="version">0.4.2</bdi>, <bdi id="date">2026-12-30</bdi></li>
+      <li><strong>Windows</strong> 10 or 11, 64-bit. <span class=mb>39</span> MB to download, about 150 MB on disk.</li>
+      <li><strong>Mac</strong> with macOS 12 or newer, Apple or Intel chip. <span class=macmb>65</span> MB to download, about 170 MB on disk.</li>
+      <li>Nothing else to install</li>
       <li>The game is in English</li>
     </ul>
   </div>
   <ol>
     <li><strong>Download the file and open it</strong>If your browser says the file is not often downloaded, choose Keep.</li>
-    <li><strong>Windows will warn you</strong>It says “Windows protected your PC”, because this is a hobby game and its installer has no paid signature. Click More info, then Run anyway.</li>
+    <li><strong>Your computer will warn you</strong>Both systems do this with a hobby game that has no paid signature.<p><b>Windows</b> says “Windows protected your PC”. Click More info, then Run anyway.</p><p><b>Mac:</b> unzip it, drag the game into Applications and open it. When the Mac refuses, close that window and do not choose Move to Bin. Open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway. You only do this once.</p></li>
     <li><strong>Choose New Campaign, then Train first</strong>A short training shows you how to fight. After that the game explains things as you meet them.</li>
   </ol>
-  <p class="sum">To be sure you have the real file, compare its SHA-256 checksum:<code data-r="sha256"></code></p>
+  <p class="sum">To be sure you have the real file, compare its SHA-256 checksum. Windows:<code data-r="sha256"></code>Mac:<code data-r="mac_sha256"></code></p>
 </section>
 
 <section class="tell" id="feedback">
   <div class="left">
     <h2>Played it? Tell me how it went</h2>
     <p>This is a test version, so what annoyed you is as useful as what you liked. Short is fine, and so is Persian or English.</p>
-    <p>If something broke, the file Player.log helps a lot. Take it before you start the game again, because every start writes a new one. Paste this into the address bar of a folder to find it:<code class="path">%USERPROFILE%\AppData\LocalLow\mhk\Warlords of Alborz\Player.log</code></p>
+    <p>If something broke, the file Player.log helps a lot. Take it before you start the game again, because every start writes a new one. On Windows, paste this into the address bar of a folder to find it:<code class="path">%USERPROFILE%\AppData\LocalLow\mhk\Warlords of Alborz\Player.log</code>On a Mac, choose Go, then Go to Folder in Finder, and paste this:<code class="path">~/Library/Logs/mhk/Warlords of Alborz/Player.log</code></p>
   </div>
   <form id="form">
     <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -152,7 +155,7 @@
     <div><label for="log">Player.log <span class="hint">optional, only the end of it is sent</span></label><input type="file" id="log" accept=".log,.txt"></div>
     <button class="big" type="submit">Send feedback</button>
     <p class="say" id="say" role="status" hidden data-off="The form is not connected yet, so nothing was sent." data-fail="It did not go through. Your words are still here: try again in a minute, or copy them and send them to me yourself." data-wait="Sending…"></p>
-    <p class="hint">What you write is sent to me by email, through web3forms.com. Player.log also holds your Windows user name and what graphics card you have.</p>
+    <p class="hint">What you write is sent to me by email, through web3forms.com. Player.log also holds your user name on the computer and what graphics card you have.</p>
   </form>
 </section>
 </main>

@@ -4,15 +4,17 @@ import pathlib, re
 
 SITE = "https://mhk75.github.io/warlords-of-alborz-game/"
 FILE = "https://github.com/mhk75/warlords-of-alborz-game/releases/latest/download/WarlordsOfAlborz_Setup.exe"
+MAC = FILE.replace("_Setup.exe", "_Mac.zip")
 CODE_LOG = r'<code class="path">%USERPROFILE%\AppData\LocalLow\mhk\Warlords of Alborz\Player.log</code>'
+MAC_LOG = '<code class="path">~/Library/Logs/mhk/Warlords of Alborz/Player.log</code>'
 
 EN = dict(
  lang="en", dir="ltr", up="", fa_name="", other="fa/", otherlang="fa", othername="فارسی",
- desc="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows.",
+ desc="Raise a small army, lead it across the lands below the Alborz, and fight every battle yourself. Free test version for Windows and Mac.",
  n_peoples="Peoples", n_battles="Battles", n_download="Download", n_feedback="Feedback",
  film="Film from the game: two armies meet on a bridge", play="Play film", pause="Pause film",
  lead="Raise a small army, lead it across the map, and fight every battle yourself.",
- get="Download for Windows", comma=",", free="Free test version, <span class=mb>35</span> MB",
+ get="Download for Windows", get_mac="Download for Mac", comma=",", free="Free test version",
  march_h="Start with three farmers and a little gold",
  march_1="Hire soldiers in the villages, take on jobs, sell what you win. Men who come home from battles learn, and a farmer who lives long enough can end up a knight.",
  march_2="The lords do not wait for you. They raid, besiege, go to war and make peace. You win when all six towns are yours, or held by lords who swore to serve you.",
@@ -38,20 +40,22 @@ EN = dict(
  s_map="The map. Click where you want to go, or ride with the keys.", s_orders="A battle, with your men in a shield wall.",
  s_soldiers="What your soldiers can become.", s_market="The market in a town.", s_realms="Who is at war with whom.", s_help="The help book. Press H at any time.",
  prev="Previous picture", next="Next picture",
- get_h="Download and play", f_version="Version", f_size="<span class=mb>35</span> MB to download, about 140 MB on disk", f_needs="Windows 10 or 11, 64-bit. Nothing else to install.", f_lang="The game is in English",
+ get_h="Download and play", f_version="Version", f_win="<strong>Windows</strong> 10 or 11, 64-bit. <span class=mb>39</span> MB to download, about 150 MB on disk.", f_mac="<strong>Mac</strong> with macOS 12 or newer, Apple or Intel chip. <span class=macmb>65</span> MB to download, about 170 MB on disk.", f_none="Nothing else to install", f_lang="The game is in English",
  st1_h="Download the file and open it", st1_p="If your browser says the file is not often downloaded, choose Keep.",
- st2_h="Windows will warn you", st2_p="It says “Windows protected your PC”, because this is a hobby game and its installer has no paid signature. Click More info, then Run anyway.",
+ st2_h="Your computer will warn you", st2_p="Both systems do this with a hobby game that has no paid signature.",
+ st2_win="<b>Windows</b> says “Windows protected your PC”. Click More info, then Run anyway.",
+ st2_mac="<b>Mac:</b> unzip it, drag the game into Applications and open it. When the Mac refuses, close that window and do not choose Move to Bin. Open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway. You only do this once.",
  st3_h="Choose New Campaign, then Train first", st3_p="A short training shows you how to fight. After that the game explains things as you meet them.",
- sum="To be sure you have the real file, compare its SHA-256 checksum:",
+ sum="To be sure you have the real file, compare its SHA-256 checksum. Windows:", sum_mac="Mac:",
  tell_h="Played it? Tell me how it went",
  tell_1="This is a test version, so what annoyed you is as useful as what you liked. Short is fine, and so is Persian or English.",
- tell_2="If something broke, the file Player.log helps a lot. Take it before you start the game again, because every start writes a new one. Paste this into the address bar of a folder to find it:"+CODE_LOG,
+ tell_2="If something broke, the file Player.log helps a lot. Take it before you start the game again, because every start writes a new one. On Windows, paste this into the address bar of a folder to find it:"+CODE_LOG+"On a Mac, choose Go, then Go to Folder in Finder, and paste this:"+MAC_LOG,
  q1="What did you think of it?", q2="What went wrong, or was unclear?", q2_hint="What were you doing when it happened?",
  q3="Would you play it again?", yes="Yes", maybe="Maybe", no="No",
  q4="Your name", optional="optional", q5="Where can I answer you?", q5_hint="email or Telegram, optional",
  q6="Player.log", q6_hint="optional, only the end of it is sent", send="Send feedback",
  off="The form is not connected yet, so nothing was sent.", wait="Sending…", fail="It did not go through. Your words are still here: try again in a minute, or copy them and send them to me yourself.",
- privacy="What you write is sent to me by email, through web3forms.com. Player.log also holds your Windows user name and what graphics card you have.",
+ privacy="What you write is sent to me by email, through web3forms.com. Player.log also holds your user name on the computer and what graphics card you have.",
  foot_1="Warlords of Alborz is a hobby game by mhk, made with Unity.",
  foot_2='Icons by Lorc, Delapouite and contributors, <a href="https://game-icons.net">game-icons.net</a>, CC BY 3.0. Music played on the FluidR3 soundfont by Frank Wen. All credits come with the game.',
  thanks_t="Thank you", thanks_h="Thank you, it is on its way", thanks_p="Every note helps to make the next version better.", thanks_b="Back to the game",
@@ -59,11 +63,11 @@ EN = dict(
 
 FA = dict(
  lang="fa", dir="rtl", up="../", fa_name='<p class="fa">جنگ‌سالاران البرز</p>', other="../", otherlang="en", othername="English",
- desc="یک لشکر کوچک جمع کن، در سرزمین‌های پای البرز راه بیفت و همهٔ نبردها را خودت بجنگ. نسخهٔ آزمایشی رایگان برای ویندوز.",
+ desc="یک لشکر کوچک جمع کن، در سرزمین‌های پای البرز راه بیفت و همهٔ نبردها را خودت بجنگ. نسخهٔ آزمایشی رایگان برای ویندوز و مک.",
  n_peoples="اقوام", n_battles="نبردها", n_download="دانلود", n_feedback="نظر شما",
  film="فیلمی از بازی: دو لشکر روی یک پل به هم می‌رسند", play="پخش فیلم", pause="توقف فیلم",
  lead="یک لشکر کوچک جمع کن، در نقشه راه بیفت و همهٔ نبردها را خودت بجنگ.",
- get="دانلود برای ویندوز", comma="،", free="نسخهٔ آزمایشی رایگان، <span class=mb>۳۵</span> مگابایت",
+ get="دانلود برای ویندوز", get_mac="دانلود برای مک", comma="،", free="نسخهٔ آزمایشی رایگان",
  march_h="با سه کشاورز و کمی طلا شروع می‌کنی",
  march_1="از روستاها سرباز بگیر، کار قبول کن و غنیمت‌ها را بفروش. سربازهایی که زنده از نبرد برمی‌گردند چیز یاد می‌گیرند و کشاورزی که به‌اندازهٔ کافی دوام بیاورد می‌تواند شوالیه شود.",
  march_2="ارباب‌ها منتظر تو نمی‌مانند. غارت می‌کنند، قلعه محاصره می‌کنند، می‌جنگند و صلح می‌کنند. وقتی برنده‌ای که هر شش شهر مال تو باشد، یا دست ارباب‌هایی که به تو سوگند وفاداری خورده‌اند.",
@@ -89,20 +93,22 @@ FA = dict(
  s_map="نقشه. هر جا می‌خواهی بروی کلیک کن، یا با کلیدها حرکت کن.", s_orders="یک نبرد؛ سربازها دیوار سپر ساخته‌اند.",
  s_soldiers="سربازهایت به چه چیزی تبدیل می‌شوند.", s_market="بازار یک شهر.", s_realms="چه کسی با چه کسی در جنگ است.", s_help="کتاب راهنما. هر وقت خواستی H را بزن.",
  prev="عکس قبلی", next="عکس بعدی",
- get_h="دانلود و بازی", f_version="نسخهٔ", f_size="<span class=mb>۳۵</span> مگابایت دانلود، حدود ۱۴۰ مگابایت روی دیسک", f_needs="ویندوز ۱۰ یا ۱۱، ۶۴ بیتی. هیچ چیز دیگری لازم نیست نصب کنی.", f_lang="زبان بازی انگلیسی است",
+ get_h="دانلود و بازی", f_version="نسخهٔ", f_win="<strong>ویندوز</strong> ۱۰ یا ۱۱، ۶۴ بیتی. <span class=mb>۳۹</span> مگابایت دانلود، حدود ۱۵۰ مگابایت روی دیسک.", f_mac="<strong>مک</strong> با macOS نسخهٔ ۱۲ یا جدیدتر، با تراشهٔ اپل یا اینتل. <span class=macmb>۶۵</span> مگابایت دانلود، حدود ۱۷۰ مگابایت روی دیسک.", f_none="هیچ چیز دیگری لازم نیست نصب کنی", f_lang="زبان بازی انگلیسی است",
  st1_h="فایل را دانلود و اجرا کن", st1_p="اگر مرورگر گفت این فایل زیاد دانلود نمی‌شود، Keep را بزن.",
- st2_h="ویندوز هشدار می‌دهد", st2_p='پیام <bdi lang="en">“Windows protected your PC”</bdi> را نشان می‌دهد، چون این یک بازی تفننی است و نصب‌کنندهٔ آن امضای دیجیتال پولی ندارد. روی <bdi lang="en">More info</bdi> و بعد <bdi lang="en">Run anyway</bdi> کلیک کن.',
+ st2_h="کامپیوترت هشدار می‌دهد", st2_p="هر دو سیستم با بازی تفننی‌ای که امضای دیجیتال پولی ندارد همین کار را می‌کنند.",
+ st2_win='<b>ویندوز</b> پیام <bdi lang="en">“Windows protected your PC”</bdi> را نشان می‌دهد. روی <bdi lang="en">More info</bdi> و بعد <bdi lang="en">Run anyway</bdi> کلیک کن.',
+ st2_mac='<b>مک:</b> فایل را از حالت فشرده دربیاور، بازی را به <bdi lang="en">Applications</bdi> ببر و بازش کن. وقتی مک اجازه نداد، آن پنجره را ببند و <bdi lang="en">Move to Bin</bdi> را نزن. به <bdi lang="en">System Settings</bdi> و بعد <bdi lang="en">Privacy &amp; Security</bdi> برو، پایین صفحه <bdi lang="en">Open Anyway</bdi> را بزن. فقط بار اول لازم است.',
  st3_h='اول <bdi lang="en">New Campaign</bdi> و بعد <bdi lang="en">Train first</bdi> را بزن', st3_p="یک آموزش کوتاه نشان می‌دهد چطور بجنگی. بعد از آن خود بازی هر چیز را وقتی به آن رسیدی توضیح می‌دهد.",
- sum="اگر می‌خواهی مطمئن شوی فایل اصلی را داری، SHA-256 آن را با این مقایسه کن:",
+ sum="اگر می‌خواهی مطمئن شوی فایل اصلی را داری، SHA-256 آن را با این مقایسه کن. ویندوز:", sum_mac="مک:",
  tell_h="بازی کردی؟ بگو چطور بود",
  tell_1="این نسخهٔ آزمایشی است، پس چیزهایی که اذیتت کرد به‌اندازهٔ چیزهایی که خوشت آمد به درد می‌خورد. کوتاه هم بنویسی خوب است، فارسی یا انگلیسی.",
- tell_2='اگر چیزی خراب شد، فایل <bdi lang="en">Player.log</bdi> خیلی کمک می‌کند. قبل از اجرای دوبارهٔ بازی آن را بردار، چون با هر اجرا از نو نوشته می‌شود. برای پیدا کردنش این را در نوار آدرس یک پوشه بگذار:'+CODE_LOG,
+ tell_2='اگر چیزی خراب شد، فایل <bdi lang="en">Player.log</bdi> خیلی کمک می‌کند. قبل از اجرای دوبارهٔ بازی آن را بردار، چون با هر اجرا از نو نوشته می‌شود. در ویندوز برای پیدا کردنش این را در نوار آدرس یک پوشه بگذار:'+CODE_LOG+'در مک، در Finder از منوی <bdi lang="en">Go</bdi> گزینهٔ <bdi lang="en">Go to Folder</bdi> را بزن و این را بگذار:'+MAC_LOG,
  q1="نظرت دربارهٔ بازی چیست؟", q2="چه چیزی خراب بود یا معلوم نبود؟", q2_hint="وقتی پیش آمد داشتی چه کار می‌کردی؟",
  q3="باز هم بازی می‌کنی؟", yes="بله", maybe="شاید", no="نه",
  q4="اسمت", optional="اختیاری", q5="کجا جوابت را بدهم؟", q5_hint="ایمیل یا تلگرام، اختیاری",
  q6="فایل Player.log", q6_hint="اختیاری، فقط بخش آخرش فرستاده می‌شود", send="فرستادن نظر",
  off="فرم هنوز وصل نشده است، پس چیزی فرستاده نشد.", wait="در حال فرستادن…", fail="فرستاده نشد. نوشته‌ات هنوز همین‌جاست: یک دقیقهٔ دیگر دوباره امتحان کن، یا آن را کپی کن و خودت برایم بفرست.",
- privacy='چیزی که می‌نویسی از طریق <bdi lang="en">web3forms.com</bdi> به ایمیل من فرستاده می‌شود. فایل <bdi lang="en">Player.log</bdi> نام کاربری ویندوز و مدل کارت گرافیکت را هم در خودش دارد.',
+ privacy='چیزی که می‌نویسی از طریق <bdi lang="en">web3forms.com</bdi> به ایمیل من فرستاده می‌شود. فایل <bdi lang="en">Player.log</bdi> نام کاربری‌ات در کامپیوتر و مدل کارت گرافیکت را هم در خودش دارد.',
  foot_1="Warlords of Alborz یک بازی تفننی از mhk است که با Unity ساخته شده.",
  foot_2='آیکن‌ها از Lorc و Delapouite و دیگران، <a href="https://game-icons.net">game-icons.net</a>، با مجوز CC BY 3.0. موسیقی با ساندفونت FluidR3 از Frank Wen. فهرست کامل همراه بازی است.',
  thanks_t="ممنون", thanks_h="ممنون، نظرت در راه است", thanks_p="هر نظری کمک می‌کند نسخهٔ بعدی بهتر شود.", thanks_b="برگشت به صفحهٔ بازی",
@@ -111,7 +117,7 @@ FA = dict(
 here = pathlib.Path(__file__).parent
 for words, folder in ((EN, here.parent), (FA, here.parent / "fa")):
     folder.mkdir(exist_ok=True)
-    w = dict(words, site=SITE, file=FILE)
+    w = dict(words, site=SITE, file=FILE, mac=MAC)
     for name, out in (("page.html", "index.html"), ("thanks.html", "thanks.html")):
         text = (here / name).read_text(encoding="utf-8")
         text = re.sub(r"\{(\w+)\}", lambda m: w[m[1]], text)

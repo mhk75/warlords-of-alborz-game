@@ -6,8 +6,8 @@ The page people download the game from and send feedback through: https://mhk75.
 ## Online
 
 The site is this repository on GitHub Pages (**Settings > Pages**, branch `main`, folder `/ (root)`): a push updates it.
-The game is in **Releases**: the newest one must hold a file called exactly `WarlordsOfAlborz_Setup.exe`, because the
-download button takes it from there. The repository was called `warbandlite-game` until version 0.3. (`warlords-of-alborz`, without `-game`, is the source of the game.)
+The game is in **Releases**: the newest one must hold two files called exactly `WarlordsOfAlborz_Setup.exe` and
+`WarlordsOfAlborz_Mac.zip`, because the download buttons take them from there. The repository was called `warbandlite-game` until version 0.3. (`warlords-of-alborz`, without `-game`, is the source of the game.)
 
 ## The feedback form, once
 
@@ -20,8 +20,8 @@ so only the last 10 KB of a Player.log is sent, as text.
 
 ## A new version of the game
 
-1. A new release with the new `WarlordsOfAlborz_Setup.exe`.
-2. In `release.js`: version, date, megabytes and checksum. Commit and push.
+1. A new release with the new `WarlordsOfAlborz_Setup.exe` **and** `WarlordsOfAlborz_Mac.zip`.
+2. In `release.js`: version, date, sizes and checksums. Commit and push.
 
 ## Changing the words or pictures
 
