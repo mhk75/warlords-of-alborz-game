@@ -28,3 +28,4 @@ so only the last 10 KB of a Player.log is sent, as text.
 - Every word, English and Persian, is in `tools/build.py`; the layout is in `tools/page.html` and `style.css`.
   After a change run `python tools/build.py`: it writes `index.html` and `fa/index.html`. Do not edit those two by hand.
 - The pictures and the film come from the game itself: `Assets/Editor/SitePictures.cs` in the game's own repository.
+  `img/screen-*.webp` are the English page's, `img/fa/` the Persian page's (`screens` and `screens fa` in `site.txt`), 1280 wide.

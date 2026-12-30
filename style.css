@@ -89,7 +89,7 @@ kbd{display:inline-block;min-width:38px;padding:3px 10px;border-radius:6px;backg
 /* the real screens */
 .reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--side) 22px;scroll-padding-inline:var(--side)}
 .reel figure{flex:0 0 min(780px,86vw);scroll-snap-align:start}
-.reel img{width:100%;height:auto;aspect-ratio:1810/1006;object-fit:cover;background:var(--ash)}
+.reel img{width:100%;height:auto;aspect-ratio:1280/755;object-fit:cover;background:var(--ash)}
 .reel figcaption{padding-top:10px;max-width:38em}
 .turn{display:flex;gap:10px;padding:0 var(--side) clamp(44px,5vw,72px)}
 .turn button{width:52px;height:48px;border:2px solid var(--navy);background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center}
